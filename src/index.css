@@ -1,0 +1,334 @@
+@import "../styles/globals.css";
+
+:root {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(34, 197, 94, 0.08), transparent 50%), #0b0b0f;
+  color: #f8fafc;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.lab-shell {
+  min-height: 100vh;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 12, 20, 0.9);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.45);
+}
+
+.brand {
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c55e, #38bdf8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nav-button {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: rgba(248, 250, 252, 0.8);
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: border 0.2s ease, color 0.2s ease;
+}
+
+.nav-button:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.lab-main {
+  display: flex;
+  gap: 1.25rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.scene-panel {
+  flex: 0 1 62%;
+  display: flex;
+  align-items: center;
+}
+
+.scene-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  background: repeating-linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.08),
+      rgba(56, 189, 248, 0.08) 22px,
+      rgba(34, 197, 94, 0.05) 22px,
+      rgba(34, 197, 94, 0.05) 44px
+    ),
+    rgba(9, 13, 21, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.65);
+}
+
+.scene-container canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(56, 189, 248, 0.05));
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.controls-panel {
+  flex: 0 1 38%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.control-card,
+.info-card {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 18, 30, 0.85);
+  padding: 1.25rem;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.card-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.primary-button,
+.ghost-button,
+.outline-button {
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #22c55e, #38bdf8);
+  color: #05121e;
+  box-shadow: 0 15px 25px rgba(34, 197, 94, 0.35);
+}
+
+.ghost-button {
+  background: rgba(34, 197, 94, 0.08);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.outline-button {
+  background: transparent;
+  border: 1px dashed rgba(56, 189, 248, 0.7);
+  color: #38bdf8;
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.outline-button:hover {
+  transform: translateY(-2px);
+}
+
+.slider-label,
+.select-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: rgba(248, 250, 252, 0.85);
+}
+
+.slider-label span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+input[type="range"] {
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #38bdf8;
+  border: 2px solid #04070c;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+}
+
+select {
+  background: rgba(11, 17, 30, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 10px;
+  color: #f8fafc;
+  padding: 0.65rem 0.75rem;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.info-card li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.info-card li::before {
+  content: "⦿";
+  position: absolute;
+  left: 0;
+  color: #22c55e;
+  font-size: 0.85rem;
+  top: 0.05rem;
+}
+
+.lab-footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0.75rem 0 1rem;
+}
+
+@media (min-width: 1100px) {
+  body {
+    overflow: hidden;
+  }
+
+  .lab-shell {
+    height: 100vh;
+    max-height: 100vh;
+  }
+
+  .lab-main {
+    height: calc(100vh - 160px);
+  }
+
+  .scene-panel,
+  .controls-panel {
+    height: 100%;
+  }
+
+  .scene-container {
+    max-height: 65vh;
+    margin: 0 auto;
+  }
+
+  .controls-panel {
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .lab-shell {
+    padding: 1rem;
+  }
+
+  .lab-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .lab-main {
+    flex-direction: column;
+  }
+
+  .scene-panel,
+  .controls-panel {
+    flex: 1 1 auto;
+  }
+
+  .scene-container {
+    aspect-ratio: 16 / 10;
+  }
+}
