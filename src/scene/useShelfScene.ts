@@ -6,7 +6,7 @@ import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 const SHELF_MODEL_URL = "/3d-models/scene/antique-shelf.glb";
 const CAT_MODEL_URL = "/3d-models/hachimi/Cat01.glb";
 const SHELF_SCALE = 0.0075;
-const CAT_SCALE = 0.0038;
+const CAT_SCALE = 0.0025;
 const MIN_RADIUS = 1.7;
 const MAX_RADIUS = 5.6;
 
@@ -102,8 +102,13 @@ export function useShelfScene(options: UseShelfSceneOptions) {
     camera.position.set(0.45, 1.15, 3.8);
     camera.lookAt(focusPoint);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance"
+    });
+    // Optimization: Cap pixel ratio to 1.5 to reduce load on high-DPI screens
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -112,34 +117,38 @@ export function useShelfScene(options: UseShelfSceneOptions) {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xf5f5ff, 0.55 + options.ambient * 1.2);
-    const contrastLight = new THREE.DirectionalLight(0xfdfbff, 0.95 + options.contrast * 1.4);
-    contrastLight.position.set(1.8, 1.8, 1.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8 + options.ambient * 0.5);
+    const contrastLight = new THREE.DirectionalLight(0xffffff, 1.2 + options.contrast * 0.8);
+    contrastLight.position.set(2, 4, 3);
     contrastLight.castShadow = true;
     contrastLight.shadow.bias = -0.0005;
-    contrastLight.shadow.mapSize.set(2048, 2048);
+    // Optimization: Reduce shadow map size
+    contrastLight.shadow.mapSize.set(1024, 1024);
 
-    const rimLight = new THREE.PointLight(0x38bdf8, 0.6, 6);
-    rimLight.position.set(-1.4, 1.5, -0.7);
+    // Pop style rim lights
+    const rimLight = new THREE.PointLight(0xf472b6, 1.5, 8); // Pink rim
+    rimLight.position.set(-2, 2, -1);
 
-    const topLight = new THREE.SpotLight(0x22c55e, 0.4, 6, Math.PI / 3, 0.4);
-    topLight.position.set(0, 3.4, 0.3);
+    const topLight = new THREE.SpotLight(0xfef08a, 1.2, 10, Math.PI / 4, 0.5); // Yellow top
+    topLight.position.set(0, 5, 2);
     topLight.castShadow = true;
 
     scene.add(ambientLight, contrastLight, rimLight, topLight);
-    scene.fog = new THREE.Fog(scene.background.getHex(), 6, 14);
+    // Removed fog for cleaner pop look
+    // scene.fog = new THREE.Fog(scene.background.getHex(), 6, 14);
 
-    const grid = new THREE.GridHelper(6, 20, 0x22c55e, 0x1e293b);
+    // Updated grid to be more subtle/pop
+    const grid = new THREE.GridHelper(8, 16, 0x3b82f6, 0xbae6fd);
     grid.position.y = -0.85;
     const gridMaterial = grid.material;
     if (Array.isArray(gridMaterial)) {
       gridMaterial.forEach(mat => {
         mat.transparent = true;
-        mat.opacity = 0.12;
+        mat.opacity = 0.3;
       });
     } else {
       gridMaterial.transparent = true;
-      gridMaterial.opacity = 0.12;
+      gridMaterial.opacity = 0.3;
     }
     scene.add(grid);
 
@@ -246,7 +255,7 @@ export function useShelfScene(options: UseShelfSceneOptions) {
         alignObjectToGround(cat);
         const surfaceHeight = computeMiddleShelfY();
         const depthOffset = Math.min(shelfMetricsRef.current.depth * -0.05, -0.05);
-        cat.position.set(0, surfaceHeight + 0.01, depthOffset);
+        cat.position.set(0, surfaceHeight + 0.40, depthOffset + 0.15);
         cat.rotation.y = Math.PI / 18;
         catGroup.clear();
         catGroup.add(cat);
