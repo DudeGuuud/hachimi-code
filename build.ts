@@ -141,6 +141,15 @@ const result = await Bun.build({
   ...cliConfig,
 });
 
+// Copy public directory to outdir
+const publicDir = path.join(process.cwd(), "public");
+if (existsSync(publicDir)) {
+  console.log(`📂 Copying static assets from ${publicDir} to ${outdir}`);
+  // Copy contents of public to outdir using shell command
+  // cp -R public/. outdir/ ensures contents are copied, not the directory itself
+  Bun.spawnSync(["cp", "-R", `${publicDir}/.`, outdir]);
+}
+
 const end = performance.now();
 
 const outputTable = result.outputs.map(output => ({
